@@ -81,7 +81,7 @@ def http(path, data=None):
 def main():
     if not BASE:
         print("usage: python3 phone.py <relay_base_url_with_secret>"); sys.exit(1)
-    print(f"phone-mcp online, workspace={ROOT}, relay={BASE.rsplit('/',1)[0]}/***", flush=True)
+    print(f"rikkahub-mcp online, workspace={ROOT}, relay={BASE.rsplit('/',1)[0]}/***", flush=True)
     while True:
         try:
             status, item = http("/poll")
