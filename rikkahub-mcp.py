@@ -6,6 +6,10 @@ Example: python3 phone.py https://phone-mcp.xxx.workers.dev/<SECRET>
 import json, os, sys, time, urllib.request, urllib.error
 
 BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else os.environ.get("RELAY", "")
+if not BASE:
+    for _p in [os.path.join(os.path.dirname(os.path.abspath(__file__)), "relay.txt"), "relay.txt", "MobileMCP/relay.txt"]:
+        if os.path.exists(_p):
+            BASE = open(_p).read().strip().rstrip("/"); break
 ROOT = os.path.realpath(os.environ.get("WORKSPACE", os.getcwd()))
 
 TOOLS = [
